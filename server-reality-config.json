@@ -1,0 +1,43 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "inbounds": [
+    {
+      "type": "vless",
+      "tag": "vless-reality-in",
+      "listen": "::",
+      "listen_port": 443,
+      "users": [
+        {
+          "name": "user1",
+          "uuid": "bf000d23-0752-40b4-affe-68f7707a9661",
+          "flow": "xtls-rprx-vision"
+        }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "google.com",
+        "reality": {
+          "enabled": true,
+          "handshake": {
+            "server": "google.com",
+            "server_port": 443
+          },
+          "private_key": "8ERlskC_xkkyKF8o8Z_eFe3Cf2xWxGohRTxA0SJiW0g",
+          "short_id": [
+            "0123456789abcdef"
+          ],
+          "max_time_difference": "1m"
+        }
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ]
+}
